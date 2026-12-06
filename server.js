@@ -255,18 +255,6 @@ function publish(room, left = []) {
   }
 }
 
-  const raw = socket.handshake.auth && socket.handshake.auth.token;
-
-  if (!raw) return next(new Error('Oturum gerekli'));
-
-  try {
-    socket.user = jwt.verify(raw, JWT_SECRET);
-    next();
-  } catch {
-    next(new Error('Oturum geçersiz'));
-  }
-});
-
 io.on('connection', socket => {
   socket.data.rooms = new Set();
 
@@ -283,7 +271,7 @@ io.on('connection', socket => {
     }
 
     members.set(socket.id, {
-      name: socket.user.name,
+      name: 'Oyuncu', 
       presence: members.get(socket.id)?.presence || {}
     });
 
