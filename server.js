@@ -255,7 +255,6 @@ function publish(room, left = []) {
   }
 }
 
-io.use((socket, next) => {
   const raw = socket.handshake.auth && socket.handshake.auth.token;
 
   if (!raw) return next(new Error('Oturum gerekli'));
